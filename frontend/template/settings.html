@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Core Configurations</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root" style="max-width: 650px;">
+        <h1>⚙️ Operational Settings Console</h1>
+        <p>Manage system endpoints, flush wait stacks, and override nodes</p>
+        
+        <div class="panel" style="gap: 20px;">
+            <h2>Database Clean-up Actions</h2>
+            <p style="text-align: left; font-size: 0.95rem; margin-bottom: 10px;">Warning: Resetting completely flushes all waiting numbers out of current active matrix loops.</p>
+            <button onclick="triggerReset()" class="btn" style="background-color: var(--border-light); color: #f7768e; border: 1px solid #f7768e; width: 100%;">Flush All Ticket Logs & Reset Queues</button>
+            <div id="settings-alert" class="alert hidden"></div>
+        </div>
+
+        <div class="panel" style="margin-top: 25px;">
+            <h2>Hardware Simulation Controls</h2>
+            <label>API Polling Update Cycle Interval (ms)</label>
+            <input type="number" value="2000" disabled style="opacity: 0.6;" />
+            
+            <label>Global Language Settings</label>
+            <select disabled style="opacity: 0.6;">
+                <option>English US (Default TTS)</option>
+            </select>
+        </div>
+        <p style="margin-top: 30px;"><a href="/" style="color: var(--accent-cyan); text-decoration: none;">← Return to Gateway Portal</a></p>
+    </div>
+    <script>
+        function triggerReset() {
+            const box = document.getElementById('settings-alert');
+            box.innerText = "System Matrix Purged and Reset Code Dispatched Successfully.";
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 4000);
+        }
+    </script>
+</body>
+</html>

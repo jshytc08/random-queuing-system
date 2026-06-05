@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>OSM Kiosk</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root" style="max-width: 500px;">
+        <h1>🎫 Customer Ticket Kiosk</h1>
+        <div class="panel">
+            <label>Customer Name:</label>
+            <input type="text" id="cust-name" placeholder="Optional" />
+            
+            <label>Select Service Channel:</label>
+            <select id="cust-category">
+                <option value="GEN">General Inquiry (GEN)</option>
+                <option value="ACC">Accounts & Billing (ACC)</option>
+                <option value="PRM">Premium Priority Support (PRM)</option>
+            </select>
+            
+            <button onclick="generateOSMTicket()" class="btn btn-get" style="width:100%; margin-top:15px;">Print Ticket</button>
+            <div id="printout" class="alert hidden"></div>
+        </div>
+        <br><a href="/" style="color:#8be9fd;">← Back to Gateway</a>
+    </div>
+    <script src="/static/js/general.js"></script>
+</body>
+</html>

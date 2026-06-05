@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Public Queue Board</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root" style="max-width: 800px;">
+        <h1>📢 NOW SERVING</h1>
+        
+        <div class="dashboard" style="margin-bottom: 30px;">
+            <div class="card" style="background:#ff5555; color:white;">
+                <h3>Active Counter Operations</h3>
+                <div id="active-calls-list" style="font-size:1.2rem; font-weight:normal; text-align:left; padding:10px;">
+                    Loading active boards...
+                </div>
+            </div>
+        </div>
+
+        <h2>Queue Volumes</h2>
+        <div class="dashboard">
+            <div class="card"><h5>Premium (PRM)</h5><div id="prm-count" class="ticket-display">0</div></div>
+            <div class="card"><h5>General (GEN)</h5><div id="gen-count" class="ticket-display">0</div></div>
+            <div class="card"><h5>Accounts (ACC)</h5><div id="acc-count" class="ticket-display">0</div></div>
+        </div>
+        <br><a href="/" style="color:#8be9fd;">← Back to Gateway</a>
+    </div>
+    <script src="/static/js/general.js"></script>
+</body>
+</html>

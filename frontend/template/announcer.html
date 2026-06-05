@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Audio Voice Announcer</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root" style="max-width: 550px;">
+        <h1>📢 Text-to-Speech Voice Dispatcher</h1>
+        <p>Keep this page open on lobby sound speakers to hear ticket alerts vocalized live</p>
+        
+        <div class="panel" style="text-align: center; padding: 40px 20px;">
+            <div id="announcer-status" style="font-size: 1.2rem; margin-bottom: 20px; color: var(--accent-green);">
+                🔊 Audio Engine Listening for Next Dispatch Event...
+            </div>
+            <button onclick="testVoiceAnnounce()" class="btn btn-next" style="width: 100%;">Trigger Test Chime Broadcast</button>
+        </div>
+        <p style="margin-top: 30px;"><a href="/" style="color: var(--accent-cyan); text-decoration: none;">← Return to Gateway Portal</a></p>
+    </div>
+    
+    <script>
+        let lastAnnouncedTicket = "";
+
+        async function checkVoiceAnnounceQueue() {
+            try {
+                const res = await fetch('/api/queue/status');
+                const state = await res.json();
+                
+                // Inspect who is currently at top of serving list matrix 
+                const currentServingTickets = Object.entries(state.serving);
+                if (currentServingTickets.length > 0) {
+                    const [counter, data] = currentServingTickets[currentServingTickets.length - 1]; 
+                    const uniqueCallId = `${counter}-${data.ticket_id}`;
+                    
+                    if (uniqueCallId !== lastAnnouncedTicket) {
+                        lastAnnouncedTicket = uniqueCallId;
+                        speak(`Ticket Number ${data.ticket_id.split('').join(' ')}, please proceed to ${counter}`);
+                    }
+                }
+            } catch (e) { console.error("Speech polling failure:", e); }
+        }
+
+        function speak(textMessage) {
+            if ('speechSynthesis' in window) {
+                // Audio chime notification tone setup
+                const context = new AudioContext();
+                const osc = context.createOscillator();
+                const gain = context.createGain();
+                osc.connect(gain); gain.connect(context.destination);
+                osc.type = "sine"; osc.frequency.setValueAtTime(587.33, context.currentTime); // D5 Note
+                gain.gain.setValueAtTime(0.1, context.currentTime);
+                osc.start(); osc.stop(context.currentTime + 0.15);
+
+                setTimeout(() => {
+                    const utterance = new SpeechSynthesisUtterance(textMessage);
+                    utterance.rate = 0.9; 
+                    window.speechSynthesis.speak(utterance);
+                }, 200);
+            }
+        }
+
+        function testVoiceAnnounce() { speak("Testing queuing audio system notice clear."); }
+        setInterval(checkVoiceAnnounceQueue, 2500);
+    </script>
+</body>
+</html>

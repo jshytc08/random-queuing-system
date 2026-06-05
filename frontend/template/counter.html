@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Staff Console</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root" style="max-width: 600px;">
+        <h1>🖥️ Counter Action Console</h1>
+        <div class="panel">
+            <label>Assign Counter Identifier:</label>
+            <select id="agent-counter">
+                <option value="Counter-1">Counter 01 (General)</option>
+                <option value="Counter-2">Counter 02 (Accounts)</option>
+                <option value="Counter-3">Counter 03 (Premium Service)</option>
+            </select>
+            
+            <div style="display:flex; gap:10px; margin: 20px 0;">
+                <button onclick="serveNextOSM()" class="btn btn-next" style="flex:1;">Call Next Ticket</button>
+                <button onclick="completeOSM()" class="btn" style="background:#ffb86c; color:#1e1f29; flex:1;">Complete Task</button>
+            </div>
+            
+            <div id="current-agent-serving" class="card" style="background:#2d3142; color:#fff;">
+                State: Idle / Waiting for allocation
+            </div>
+        </div>
+        <br><a href="/" style="color:#8be9fd;">← Back to Gateway</a>
+    </div>
+    <script src="/static/js/general.js"></script>
+</body>
+</html>

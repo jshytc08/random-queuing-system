@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queuing System</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root">
+        <h1>Appointment & Check-In Queuing Desk</h1>
+        
+        <div class="dashboard">
+            <div class="card" style="border-top: 4px solid #7aa2f7;">
+                <h3>Booked Appointments Waiting</h3>
+                <div id="appt-count" class="ticket-display">0</div>
+            </div>
+            <div class="card" style="border-top: 4px solid #e0af68;">
+                <h3>Regular Walk-Ins Waiting</h3>
+                <div id="reg-count" class="ticket-display">0</div>
+            </div>
+        </div>
+
+        <div class="split-view">
+            <div class="panel">
+                <h2>📋 Slip Check-In Kiosk</h2>
+                
+                <label>Appointment Type:</label>
+                <select id="is-booked" onchange="toggleRefField()">
+                    <option value="true">I have an Appointment Slip</option>
+                    <option value="false">Walk-in Registration (No Booking)</option>
+                </select>
+
+                <div id="ref-group">
+                    <label>Reference / Confirmation Number:</label>
+                    <input type="text" id="slip-ref" placeholder="e.g. APPT-2026-XYZ" />
+                </div>
+
+                <label>Client Full Name:</label>
+                <input type="text" id="slip-name" placeholder="Enter name" />
+
+                <label>Required Service Department:</label>
+                <select id="slip-service">
+                    <option value="Consultation & Advisory">Consultation & Advisory</option>
+                    <option value="Document Verification">Document Verification</option>
+                    <option value="Account Payment Handling">Account Payment Handling</option>
+                </select>
+
+                <button onclick="submitSlipCheckin()" class="btn btn-get">Process Ticket Assignment</button>
+                <div id="ticket-printout" class="alert hidden"></div>
+            </div>
+
+            <div class="panel">
+                <h2>🖥️ Intake Desk Window Console</h2>
+                <label>Select Work Station Window:</label>
+                <select id="counter-select">
+                    <option value="Window-01">Service Window 1</option>
+                    <option value="Window-02">Service Window 2</option>
+                    <option value="Window-03">Service Window 3</option>
+                </select>
+                <div class="action-row">
+                    <button onclick="serveNextSlip()" class="btn btn-next">Call Next</button>
+                    <button onclick="completeSlip()" class="btn btn-done">Complete</button>
+                </div>
+                <div id="counter-status" class="status-box">Window Status: Idle</div>
+            </div>
+        </div>
+
+        <div class="monitor-panel">
+            <h2>📢 ACTIVE WINDOW ANNOUNCEMENTS</h2>
+            <div id="live-board">No windows actively serving clients.</div>
+        </div>
+        <br><a href="/" style="color:#8be9fd;">← Back to Gateway</a>
+    </div>
+    <script src="/static/js/general.js"></script>
+</body>
+</html>

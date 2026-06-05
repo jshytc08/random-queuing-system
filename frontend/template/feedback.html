@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Customer Feedback</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root" style="max-width: 650px;">
+        <h1>⭐ Service Quality Satisfaction Survey</h1>
+        <p>Please rate your service window fulfillment experience today</p>
+        
+        <div class="panel" style="text-align: center; padding: 40px 20px;">
+            <div style="display: flex; justify-content: space-around; margin: 20px 0;">
+                <button onclick="submitCSAT('Excellent')" class="btn" style="background: var(--accent-green); color: var(--bg-main); font-size: 2.5rem; padding: 15px; border-radius: 50%;">😃</button>
+                <button onclick="submitCSAT('Good')" class="btn" style="background: var(--accent-cyan); color: var(--bg-main); font-size: 2.5rem; padding: 15px; border-radius: 50%;">🙂</button>
+                <button onclick="submitCSAT('Average')" class="btn" style="background: #e0af68; color: var(--bg-main); font-size: 2.5rem; padding: 15px; border-radius: 50%;">😐</button>
+                <button onclick="submitCSAT('Poor')" class="btn" style="background: #f7768e; color: var(--bg-main); font-size: 2.5rem; padding: 15px; border-radius: 50%;">🙁</button>
+            </div>
+            <div id="csat-alert" class="alert hidden"></div>
+        </div>
+        <p style="margin-top: 30px;"><a href="/" style="color: var(--accent-cyan); text-decoration: none;">← Return to Gateway Portal</a></p>
+    </div>
+    <script>
+        function submitCSAT(score) {
+            const box = document.getElementById('csat-alert');
+            box.innerText = `Thank you for your feedback! Rated: ${score}.`;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 4000);
+        }
+    </script>
+</body>
+</html>

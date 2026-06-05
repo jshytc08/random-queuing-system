@@ -1,0 +1,18 @@
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Python & Environment
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Documentation & IDE
+README.md
+.vscode/

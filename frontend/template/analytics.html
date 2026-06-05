@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>System Analytics</title>
+    <link rel="stylesheet" href="/static/css/general.css">
+</head>
+<body>
+    <div id="root">
+        <h1>📊 Operational Analytics Reporting</h1>
+        <p>Real-time telemetry and service desk efficiency metrics</p>
+        
+        <div class="dashboard">
+            <div class="card"><h3>Avg Wait Duration</h3><div class="ticket-display" style="color: var(--accent-cyan);">04m 12s</div></div>
+            <div class="card"><h3>Avg Processing Time</h3><div class="ticket-display" style="color: var(--accent-purple);">06m 45s</div></div>
+            <div class="card"><h3>Total Cleared Today</h3><div class="ticket-display">142</div></div>
+        </div>
+
+        <div class="panel">
+            <h2>Counter Capacity Metrics</h2>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-light); padding: 8px 0;"><span>Window 1 Efficiency Status</span><strong style="color:var(--accent-green)">94% Optimal</strong></div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-light); padding: 8px 0;"><span>Window 2 Efficiency Status</span><strong style="color:var(--accent-green)">89% Optimal</strong></div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-light); padding: 8px 0;"><span>Window 3 Efficiency Status</span><strong style="color:#e0af68;">72% Idle Load</strong></div>
+            </div>
+        </div>
+        <p style="margin-top: 30px;"><a href="/" style="color: var(--accent-cyan); text-decoration: none;">← Return to Gateway Portal</a></p>
+    </div>
+</body>
+</html>

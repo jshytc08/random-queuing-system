@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSM Queuing System</title>
+    <link rel="stylesheet" href="/static/css/index_page.css" />
+  </head>
+  <body>
+    <div id="root">
+      <h1>Welcome to OSM Queuing System</h1>
+      <p>Please select your service type to proceed:</p>
+      <div class="service-options">
+    <a href="/appointment_slip" class="btn btn-service kiosk-type">
+        <div>
+            <div class="title">Appointment Check-In</div>
+            <div class="desc">Verify pre-booked appointment slip confirmation reference codes.</div>
+        </div>
+        <div class="badge">Intake Desk</div>
+    </a>
+
+    <a href="/queue" class="btn btn-service kiosk-type">
+        <div>
+            <div class="title">General Walk-In</div>
+            <div class="desc">Onboard walk-in clients without priority bookings into standard lines.</div>
+        </div>
+        <div class="badge">Registration</div>
+    </a>
+
+    <a href="/kiosk" class="btn btn-service kiosk-type">
+        <div>
+            <div class="title">Ticket Kiosk Machine</div>
+            <div class="desc">Self-service touch-screen token printing machine mockup layout.</div>
+        </div>
+        <div class="badge">Self Service</div>
+    </a>
+
+    <a href="/counter" class="btn btn-service ops-type">
+        <div>
+            <div class="title">Staff Window Console</div>
+            <div class="desc">Operator terminal desk window used to call, recall, and close active tickets.</div>
+        </div>
+        <div class="badge">Agent Workspace</div>
+    </a>
+
+    <a href="/analytics" class="btn btn-service ops-type" style="border-color: #e0af68;">
+        <div>
+            <div class="title" style="color: #e0af68;">System Analytics</div>
+            <div class="desc">Review operational charts, average handle metrics, and queue processing charts.</div>
+        </div>
+        <div class="badge" style="background: rgba(224,175,104,0.15); color: #e0af68;">BI Reporting</div>
+    </a>
+
+    <a href="/settings" class="btn btn-service ops-type" style="border-color: #f7768e;">
+        <div>
+            <div class="title" style="color: #f7768e;">Core Configurations</div>
+            <div class="desc">Manage window allocations, active server endpoints, and global loop resets.</div>
+        </div>
+        <div class="badge" style="background: rgba(247,118,142,0.15); color: #f7768e;">System Admin</div>
+    </a>
+
+    <a href="/monitor" class="btn btn-service display-type">
+        <div>
+            <div class="title">Monitor TV Display</div>
+            <div class="desc">Lobby waiting room directory screen displaying active window assignments.</div>
+        </div>
+        <div class="badge">Public Monitor</div>
+    </a>
+
+    <a href="/announcer" class="btn btn-service display-type">
+        <div>
+            <div class="title">Audio Announcement System</div>
+            <div class="desc">Dedicated audio output station using speech synthesis to vocalize Called Tickets.</div>
+        </div>
+        <div class="badge">Voice Terminal</div>
+    </a>
+
+    <a href="/feedback" class="btn btn-service display-type" style="border-color: #a9b1d6;">
+        <div>
+            <div class="title" style="color: #a9b1d6;">Customer CSAT Survey</div>
+            <div class="desc">Exit terminal tablet interface enabling clients to grade service speed quality.</div>
+        </div>
+        <div class="badge" style="background: rgba(169,177,214,0.15); color: #a9b1d6;">CSAT Terminal</div>
+    </a>
+</div>
+    <script src="/static/js/general.js"></script>
+  </body>
+</html>
