@@ -1,22 +1,23 @@
+import os
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from api.api import api_router
-import os
+from app.api.api import api_router
 
 app = FastAPI(title="OSM Queuing System")
 
 app.include_router(api_router, prefix="/api")
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-root_dir = os.path.abspath(os.path.join(current_dir, "..", ".."))
+
+root_dir = os.path.abspath(os.path.join(current_dir, ".."))
+
 frontend_dir = os.path.join(root_dir, "frontend")
 template_dir = os.path.join(frontend_dir, "template")
+static_dir = os.path.join(frontend_dir, "static")
 
-# Serve CSS & JS
-app.mount("/static", StaticFiles(directory=os.path.join(frontend_dir, "static")), name="static")
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
-# Core Page Routers
 @app.get("/")
 def home_hub():
     return FileResponse(os.path.join(template_dir, "index.html"))

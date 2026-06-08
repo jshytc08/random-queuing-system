@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Query, Body
-from db.database import db_queue
+from app.db.database import db_queue
 
 router = APIRouter()
 
