@@ -9,7 +9,7 @@
 4. Install Dependencies
     pip install -r requirements.txt
 5. Run the Backend Server
-    uvicorn app.app:app --reload --port 8100 or python -m uvicorn app.app:app --reload --port 8100
+    uvicorn app.main:app --reload --port 8100 or python -m uvicorn app.main:app --reload --port 8100
 6. Deactivate Virtual Environment
     deactivate
 7. Update dependencies list (only when dependencies change)
